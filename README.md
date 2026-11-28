@@ -1,6 +1,6 @@
 # Homebrew Tap
 
-Homebrew formulae for [jayshah123](https://github.com/jayshah123) projects.
+Homebrew formulae and casks for [jayshah123](https://github.com/jayshah123) projects.
 
 ## Installation
 
@@ -8,7 +8,25 @@ Homebrew formulae for [jayshah123](https://github.com/jayshah123) projects.
 brew tap jayshah123/tap
 ```
 
-## Available Formulae
+## Available Casks (Desktop Apps)
+
+| Cask | Description | Platforms |
+|------|-------------|-----------|
+| `adb-dumpsys-visualizer` | Desktop workbench for inspecting, graphing, and live-polling Android `dumpsys` state over ADB | macOS arm64 & Intel |
+
+```bash
+# Install directly
+brew install --cask jayshah123/tap/adb-dumpsys-visualizer
+
+# If installing an unsigned release (skip Gatekeeper quarantine)
+brew install --cask --no-quarantine jayshah123/tap/adb-dumpsys-visualizer
+
+# Upgrade / Uninstall
+brew upgrade --cask adb-dumpsys-visualizer
+brew uninstall --cask adb-dumpsys-visualizer
+```
+
+## Available Formulae (CLI / Tray Apps)
 
 | Formula | Description | Platforms |
 |---------|-------------|-----------|
@@ -32,7 +50,7 @@ brew install logviewer
 
 Launches an ImGui window for tailing a log file with multiple Filter /
 Highlight tabs over a single shared source buffer. The latest published
-release is `0.1.1`.
+release is `0.2.0`.
 
 ```bash
 brew install jayshah123/tap/logviewer
@@ -70,11 +88,10 @@ brew upgrade logviewer       # pull the latest version published here
 
 ```bash
 brew uninstall logviewer
-brew untap jayshah123/tap    # only if no other formulae from this tap remain
+brew untap jayshah123/tap    # only if no other formulae/casks from this tap remain
 ```
 
 ## Platform Notes
 
-- All formulae here currently ship **macOS arm64** (Apple Silicon) binaries
-  only. Intel macOS and Linux are not built today; PRs / issues welcome if
-  you need them.
+- `adb-dumpsys-visualizer` ships universal **macOS arm64 & Intel (x64)** `.dmg` builds (plus Windows & Linux installers on its GitHub Releases page).
+- CLI formulae (`mitmproxy-controller`, `logviewer`) currently ship **macOS arm64** binaries only.
