@@ -10,21 +10,38 @@ brew tap jayshah123/tap
 
 ## Available Casks (Desktop Apps)
 
-| Cask | Description | Platforms |
-|------|-------------|-----------|
-| `adb-dumpsys-visualizer` | Desktop workbench for inspecting, graphing, and live-polling Android `dumpsys` state over ADB | macOS arm64 & Intel |
+| Cask | App | Description | Platforms |
+|------|-----|-------------|-----------|
+| `adb-dumpsys-visualizer` | **Android Visualizer** | Local-first Android engineering workbench: Dumpsys Viz (13 parsers), AVD Manager, App Inspection & Inline SQLite Browser, Perfetto Control, Service-Scoped Logs & Network Control | macOS arm64 & Intel |
+
+### `adb-dumpsys-visualizer` (Android Visualizer)
+
+Latest release, walkthrough GIFs, and release notes: **[jayshah123/android-visualizer-releases](https://github.com/jayshah123/android-visualizer-releases)**
 
 ```bash
-# Install directly
-brew install --cask jayshah123/tap/adb-dumpsys-visualizer
-
-# If installing an unsigned release (skip Gatekeeper quarantine)
+# Install Android Visualizer (recommended for unsigned macOS builds)
 brew install --cask --no-quarantine jayshah123/tap/adb-dumpsys-visualizer
 
-# Upgrade / Uninstall
+# Or tap once, then install by short name
+brew tap jayshah123/tap
+brew install --cask --no-quarantine adb-dumpsys-visualizer
+
+# Optional: install adb if you don't already have Android Platform Tools
+brew install --cask android-platform-tools
+
+# Upgrade to the latest release
+brew update
 brew upgrade --cask adb-dumpsys-visualizer
+
+# Uninstall (or add --zap to also remove local SQLite DB & app caches)
 brew uninstall --cask adb-dumpsys-visualizer
+brew uninstall --cask --zap adb-dumpsys-visualizer
 ```
+
+> If macOS Gatekeeper blocks first launch after installing without `--no-quarantine`, right-click **Android Visualizer.app** → **Open**, or run:
+> ```bash
+> xattr -cr "/Applications/Android Visualizer.app"
+> ```
 
 ## Available Formulae (CLI / Tray Apps)
 
@@ -93,5 +110,5 @@ brew untap jayshah123/tap    # only if no other formulae/casks from this tap rem
 
 ## Platform Notes
 
-- `adb-dumpsys-visualizer` ships universal **macOS arm64 & Intel (x64)** `.dmg` builds (plus Windows & Linux installers on its GitHub Releases page).
+- `adb-dumpsys-visualizer` (**Android Visualizer**) ships **macOS Apple Silicon (arm64) & Intel (x64)** `.dmg` installers hosted at [jayshah123/android-visualizer-releases](https://github.com/jayshah123/android-visualizer-releases/releases).
 - CLI formulae (`mitmproxy-controller`, `logviewer`) currently ship **macOS arm64** binaries only.
