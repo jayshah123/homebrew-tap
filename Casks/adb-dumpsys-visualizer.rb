@@ -1,14 +1,14 @@
 cask "adb-dumpsys-visualizer" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.1.3"
-  sha256 arm:   "5bdc97066227be8763047f18e9810e706dbc72a6f71d041a9261775b202c77a0",
-         intel: "a7ca419f6ae769139f7a8e872dc620db0609967a994904084585e21ea481028f"
+  version "0.1.4"
+  sha256 arm:   "003194d970e8a3dd8e779c95853d3bf8e62860f3db2eede82a10aa3d39237949",
+         intel: "1543c68331c90f69bc5c2bb1bff1208218d5f660857109e023c511e394398f25"
 
-  url "https://github.com/jayshah123/adb-dumpstate-visualizer/releases/download/v#{version}/Android.Visualizer_#{version}_#{arch}.dmg"
+  url "https://github.com/jayshah123/android-visualizer-releases/releases/download/v#{version}/Android.Visualizer_#{version}_#{arch}.dmg"
   name "Android Visualizer"
-  desc "Desktop workbench for inspecting, graphing, and live-polling Android dumpsys"
-  homepage "https://github.com/jayshah123/adb-dumpstate-visualizer"
+  desc "Desktop workbench for Android dumpsys, AVDs, inline SQLite, Perfetto, logs & network"
+  homepage "https://github.com/jayshah123/android-visualizer-releases"
 
   livecheck do
     url :url
