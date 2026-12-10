@@ -19,12 +19,12 @@ brew tap jayshah123/tap
 Latest release, walkthrough GIFs, and release notes: **[jayshah123/android-visualizer-releases](https://github.com/jayshah123/android-visualizer-releases)**
 
 ```bash
-# Install Android Visualizer (recommended for unsigned macOS builds)
-brew install --cask --no-quarantine jayshah123/tap/adb-dumpsys-visualizer
+# Install Android Visualizer directly
+brew install --cask jayshah123/tap/adb-dumpsys-visualizer
 
 # Or tap once, then install by short name
 brew tap jayshah123/tap
-brew install --cask --no-quarantine adb-dumpsys-visualizer
+brew install --cask adb-dumpsys-visualizer
 
 # Optional: install adb if you don't already have Android Platform Tools
 brew install --cask android-platform-tools
@@ -38,10 +38,11 @@ brew uninstall --cask adb-dumpsys-visualizer
 brew uninstall --cask --zap adb-dumpsys-visualizer
 ```
 
-> If macOS Gatekeeper blocks first launch after installing without `--no-quarantine`, right-click **Android Visualizer.app** → **Open**, or run:
+> While unsigned (no Apple Developer notarization yet), if macOS Gatekeeper blocks first launch, run:
 > ```bash
 > xattr -cr "/Applications/Android Visualizer.app"
 > ```
+> (or allow it in **System Settings → Privacy & Security → Open Anyway**).
 
 ## Available Formulae (CLI / Tray Apps)
 
