@@ -13,6 +13,7 @@ brew tap jayshah123/tap
 | Cask | App | Description | Platforms |
 |------|-----|-------------|-----------|
 | `adb-dumpsys-visualizer` | **Android Visualizer** | Local-first Android engineering workbench: Dumpsys Viz (13 parsers), AVD Manager, App Inspection & Inline SQLite Browser, Perfetto Control, Service-Scoped Logs & Network Control | macOS arm64 & Intel |
+| `standsip` | **StandSip** | Lightweight menu-bar Pomodoro timer with break-aligned stand-up and hydration reminders, synthesized chimes, and daily wellness goals | macOS arm64 & Intel |
 
 ### `adb-dumpsys-visualizer` (Android Visualizer)
 
@@ -41,6 +42,33 @@ brew uninstall --cask --zap adb-dumpsys-visualizer
 > While unsigned (no Apple Developer notarization yet), if macOS Gatekeeper blocks first launch, run:
 > ```bash
 > xattr -cr "/Applications/Android Visualizer.app"
+> ```
+> (or allow it in **System Settings → Privacy & Security → Open Anyway**).
+
+### `standsip` (StandSip)
+
+Latest release, screenshots, and release notes: **[jayshah123/standsip-releases](https://github.com/jayshah123/standsip-releases)**
+
+```bash
+# Install StandSip directly
+brew install --cask jayshah123/tap/standsip
+
+# Or tap once, then install by short name
+brew tap jayshah123/tap
+brew install --cask standsip
+
+# Upgrade to the latest release
+brew update
+brew upgrade --cask standsip
+
+# Uninstall (or add --zap to also remove saved stats, settings & cached chimes)
+brew uninstall --cask standsip
+brew uninstall --cask --zap standsip
+```
+
+> While unsigned (no Apple Developer notarization yet), if macOS Gatekeeper blocks first launch, run:
+> ```bash
+> xattr -cr "/Applications/StandSip.app"
 > ```
 > (or allow it in **System Settings → Privacy & Security → Open Anyway**).
 
@@ -112,4 +140,5 @@ brew untap jayshah123/tap    # only if no other formulae/casks from this tap rem
 ## Platform Notes
 
 - `adb-dumpsys-visualizer` (**Android Visualizer**) ships **macOS Apple Silicon (arm64) & Intel (x64)** `.dmg` installers hosted at [jayshah123/android-visualizer-releases](https://github.com/jayshah123/android-visualizer-releases/releases).
+- `standsip` (**StandSip**) ships **macOS Apple Silicon (arm64) & Intel (x64)** `.dmg` installers hosted at [jayshah123/standsip-releases](https://github.com/jayshah123/standsip-releases/releases) (plus Windows & Linux installers).
 - CLI formulae (`mitmproxy-controller`, `logviewer`) currently ship **macOS arm64** binaries only.
