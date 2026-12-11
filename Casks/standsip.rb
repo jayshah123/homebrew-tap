@@ -19,6 +19,15 @@ cask "standsip" do
 
   app "StandSip.app"
 
+  postflight do
+    system_command "/usr/bin/xattr",
+                   args:         ["-cr", "#{appdir}/StandSip.app"],
+                   must_succeed: false
+    system_command "/usr/bin/codesign",
+                   args:         ["--force", "--deep", "--sign", "-", "#{appdir}/StandSip.app"],
+                   must_succeed: false
+  end
+
   zap trash: [
     "~/Library/Application Support/com.standsip.app",
     "~/Library/Caches/com.standsip.app",
