@@ -1,9 +1,9 @@
 cask "adb-dumpsys-visualizer" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.1.7"
-  sha256 arm:   "e6f88b63b46486da6d9c9cb9fec32ca52ef505f43b77ab232cd12f6fd7b3fef9",
-         intel: "26d441f1f18a80fbc7a5999a87672a80c352fcf5a6d966df3aa18a11a5abf4c8"
+  version "0.1.8"
+  sha256 arm:   "eb3f07b1a1e17e7c34c03f7e8b11a0529679e3693dd794056d931252dbccda10",
+         intel: "5e69a43b5efe7c5a99e7bd6286325c1a69b1021729eaf19fa53999037dccbb9e"
 
   url "https://github.com/jayshah123/android-visualizer-releases/releases/download/v#{version}/Android.Visualizer_#{version}_#{arch}.dmg"
   name "Android Visualizer"
@@ -18,15 +18,6 @@ cask "adb-dumpsys-visualizer" do
   depends_on :macos
 
   app "Android Visualizer.app"
-
-  postflight_steps do
-    run "/usr/bin/xattr",
-        args:         ["-cr", "{{appdir}}/Android Visualizer.app"],
-        must_succeed: false
-    run "/usr/bin/codesign",
-        args:         ["--force", "--deep", "--sign", "-", "{{appdir}}/Android Visualizer.app"],
-        must_succeed: false
-  end
 
   zap trash: [
     "~/Library/Application Support/com.adbviz.desktop",
