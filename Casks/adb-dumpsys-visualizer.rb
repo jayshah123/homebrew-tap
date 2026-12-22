@@ -1,9 +1,9 @@
 cask "adb-dumpsys-visualizer" do
   arch arm: "aarch64", intel: "x64"
 
-  version "0.1.10"
-  sha256 arm:   "da2db82e94f5a232c9ad1d8ebc56db9886be9eae6947d3140125475b10df0d50",
-         intel: "6acfe4b81b306a53fcc640fa735966ceaa90f6fc8095f99f802fecc54a5a90a1"
+  version "0.1.11"
+  sha256 arm:   "17072ccdd38ddd02935becde187527e7147b04b94204700f76bf24670977cae1",
+         intel: "ab9900f2285e965386bed37886ff0b5537bc282c23e07274efddd65724213ec7"
 
   url "https://github.com/jayshah123/android-visualizer-releases/releases/download/v#{version}/Android.Visualizer_#{version}_#{arch}.dmg"
   name "Android Visualizer"
