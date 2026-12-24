@@ -106,24 +106,18 @@ mitmproxy-controller
 
 #### Release Candidate (RC) test channel
 
-`mitmproxy-controller-rc` tracks `-rc` GitHub Pre-releases so you can test upcoming features without overwriting the stable formula. Because both formulae install the `mitmproxy-controller` binary, unlink stable before installing the RC (and swap back anytime):
+`mitmproxy-controller-rc` tracks `-rc` GitHub Pre-releases and installs side-by-side as `mitmproxy-controller-rc`, so you can test upcoming builds with zero `unlink`/`link` friction while keeping stable `mitmproxy-controller` untouched (just quit one tray instance before launching the other):
 
 ```bash
-# Install the RC channel (if stable is not installed)
+# Install and run RC side-by-side with stable
 brew install jayshah123/tap/mitmproxy-controller-rc
-
-# Or switch from stable -> RC
-brew unlink mitmproxy-controller
-brew install jayshah123/tap/mitmproxy-controller-rc
+mitmproxy-controller-rc
 
 # Upgrade to a newer RC build
 brew update
 brew upgrade mitmproxy-controller-rc
 
-# Switch back RC -> stable
-brew unlink mitmproxy-controller-rc
-brew link mitmproxy-controller
-# (optional) remove RC completely
+# Remove RC when done (stable mitmproxy-controller stays installed)
 brew uninstall mitmproxy-controller-rc
 ```
 

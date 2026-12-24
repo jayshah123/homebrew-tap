@@ -4,8 +4,6 @@ class MitmproxyControllerRc < Formula
   version "0.6.0-rc.1"
   license "MIT"
 
-  conflicts_with "mitmproxy-controller", because: "both install the mitmproxy-controller binary"
-
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/jayshah123/mitmproxy-controller/releases/download/v0.6.0-rc.1/mitmproxy-controller_darwin_arm64.tar.gz"
@@ -14,10 +12,10 @@ class MitmproxyControllerRc < Formula
   end
 
   def install
-    bin.install "mitmproxy-controller_darwin_arm64" => "mitmproxy-controller"
+    bin.install "mitmproxy-controller_darwin_arm64" => "mitmproxy-controller-rc"
   end
 
   test do
-    assert_path_exists bin/"mitmproxy-controller"
+    assert_path_exists bin/"mitmproxy-controller-rc"
   end
 end
