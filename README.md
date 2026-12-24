@@ -74,10 +74,11 @@ brew uninstall --cask --zap standsip
 
 ## Available Formulae (CLI / Tray Apps)
 
-| Formula | Description | Platforms |
-|---------|-------------|-----------|
-| `mitmproxy-controller` | System tray controller for mitmproxy | macOS arm64 |
-| `logviewer` | ImGui + libuv live log tailer with multi-tab Filter/Highlight views | macOS arm64 |
+| Formula | Channel | Description | Platforms |
+|---------|---------|-------------|-----------|
+| `mitmproxy-controller` | Stable | System tray controller for mitmproxy | macOS arm64 |
+| `mitmproxy-controller-rc` | Release Candidate | Pre-release test channel for upcoming `mitmproxy-controller` builds | macOS arm64 |
+| `logviewer` | Stable | ImGui + libuv live log tailer with multi-tab Filter/Highlight views | macOS arm64 |
 
 ## Usage
 
@@ -90,6 +91,40 @@ brew install jayshah123/tap/logviewer
 brew tap jayshah123/tap
 brew install mitmproxy-controller
 brew install logviewer
+```
+
+### `mitmproxy-controller` (Stable & RC Channel)
+
+Source code and release notes: **[jayshah123/mitmproxy-controller](https://github.com/jayshah123/mitmproxy-controller/releases)**
+
+#### Stable channel
+
+```bash
+brew install jayshah123/tap/mitmproxy-controller
+mitmproxy-controller
+```
+
+#### Release Candidate (RC) test channel
+
+`mitmproxy-controller-rc` tracks `-rc` GitHub Pre-releases so you can test upcoming features without overwriting the stable formula. Because both formulae install the `mitmproxy-controller` binary, unlink stable before installing the RC (and swap back anytime):
+
+```bash
+# Install the RC channel (if stable is not installed)
+brew install jayshah123/tap/mitmproxy-controller-rc
+
+# Or switch from stable -> RC
+brew unlink mitmproxy-controller
+brew install jayshah123/tap/mitmproxy-controller-rc
+
+# Upgrade to a newer RC build
+brew update
+brew upgrade mitmproxy-controller-rc
+
+# Switch back RC -> stable
+brew unlink mitmproxy-controller-rc
+brew link mitmproxy-controller
+# (optional) remove RC completely
+brew uninstall mitmproxy-controller-rc
 ```
 
 ### `logviewer`
@@ -141,4 +176,4 @@ brew untap jayshah123/tap    # only if no other formulae/casks from this tap rem
 
 - `adb-dumpsys-visualizer` (**Android Visualizer**) ships **macOS Apple Silicon (arm64) & Intel (x64)** `.dmg` installers hosted at [jayshah123/android-visualizer-releases](https://github.com/jayshah123/android-visualizer-releases/releases).
 - `standsip` (**StandSip**) ships **macOS Apple Silicon (arm64) & Intel (x64)** `.dmg` installers hosted at [jayshah123/standsip-releases](https://github.com/jayshah123/standsip-releases/releases) (plus Windows & Linux installers).
-- CLI formulae (`mitmproxy-controller`, `logviewer`) currently ship **macOS arm64** binaries only.
+- CLI formulae (`mitmproxy-controller`, `mitmproxy-controller-rc`, `logviewer`) currently ship **macOS arm64** binaries only.
