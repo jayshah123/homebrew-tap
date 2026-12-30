@@ -1,13 +1,13 @@
 class MitmproxyController < Formula
   desc "System tray controller for mitmproxy"
   homepage "https://github.com/jayshah123/mitmproxy-controller"
-  version "0.6.0"
+  version "0.6.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/jayshah123/mitmproxy-controller/releases/download/v0.6.0/mitmproxy-controller_darwin_arm64.tar.gz"
-      sha256 "8f4d31d30ad896df5599a06f2681591373c02e773e58b3b69a81dc7d043cfa65"
+      url "https://github.com/jayshah123/mitmproxy-controller/releases/download/v0.6.1/mitmproxy-controller_darwin_arm64.tar.gz"
+      sha256 "112ee827d2150ee046fb58107f2691217d47cbf03bb15dd53812644ee0600616"
     end
   end
 
